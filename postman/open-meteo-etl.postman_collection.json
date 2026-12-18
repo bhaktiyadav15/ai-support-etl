@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "SkyStream ETL APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "lat", "value": "48.1351" },
+    { "key": "lon", "value": "11.5820" },
+    { "key": "forecast_days", "value": "2" }
+  ],
+  "item": [
+    {
+      "name": "1. Hourly Weather Forecast",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&wind_speed_unit=ms&timezone=UTC&forecast_days={{forecast_days}}",
+          "protocol": "https",
+          "host": ["api", "open-meteo", "com"],
+          "path": ["v1", "forecast"],
+          "query": [
+            { "key": "latitude", "value": "{{lat}}" },
+            { "key": "longitude", "value": "{{lon}}" },
+            { "key": "hourly", "value": "temperature_2m,relative_humidity_2m,wind_speed_10m" },
+            { "key": "wind_speed_unit", "value": "ms" },
+            { "key": "timezone", "value": "UTC" },
+            { "key": "forecast_days", "value": "{{forecast_days}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Hourly Air Quality",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude={{lat}}&longitude={{lon}}&hourly=pm2_5,pm10,european_aqi&timezone=UTC&forecast_days={{forecast_days}}",
+          "protocol": "https",
+          "host": ["air-quality-api", "open-meteo", "com"],
+          "path": ["v1", "air-quality"],
+          "query": [
+            { "key": "latitude", "value": "{{lat}}" },
+            { "key": "longitude", "value": "{{lon}}" },
+            { "key": "hourly", "value": "pm2_5,pm10,european_aqi" },
+            { "key": "timezone", "value": "UTC" },
+            { "key": "forecast_days", "value": "{{forecast_days}}" }
+          ]
+        }
+      }
+    }
+  ]
+}
